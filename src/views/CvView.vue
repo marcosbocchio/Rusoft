@@ -3,20 +3,18 @@
     <div class="cv-background"></div>
     <div class="cv-wrapper">
       <div class="cv-header animate-header">
-        <h1>Subir Currículum</h1>
-        <p class="animate-content">
-          Únete a nuestro equipo. Sube tu currículum y conversemos sobre las oportunidades disponibles.
-        </p>
+        <h1>{{ $t('pages.cv.title') }}</h1>
+        <p class="animate-content">{{ $t('pages.cv.subtitle') }}</p>
       </div>
       <form @submit.prevent="onSubmit" class="cv-form animate-form">
         <div class="card">
-          <label>Nombre Completo</label>
+          <label>{{ $t('pages.cv.form.full_name') }}</label>
           <input v-model="name" type="text" required class="input-control" />
-          
-          <label>Email</label>
+
+          <label>{{ $t('pages.cv.form.email') }}</label>
           <input v-model="email" type="email" required class="input-control" />
-          
-          <label>Currículum (PDF, DOC, DOCX)</label>
+
+          <label>{{ $t('pages.cv.form.cv_file') }}</label>
           <input
             ref="fileInput"
             type="file"
@@ -25,16 +23,16 @@
             required
             class="input-control file-input"
           />
-          
+
           <button class="button-primary" :disabled="loading">
-            {{ loading ? "Enviando..." : "Enviar Currículum" }}
+            {{ loading ? $t('pages.cv.form.sending') : $t('pages.cv.form.submit') }}
           </button>
-          
+
           <p v-if="success" class="msg-success">
-            ¡Gracias! Hemos recibido tu currículum. Te contactaremos pronto.
+            {{ $t('pages.cv.form.success') }}
           </p>
           <p v-if="error" class="msg-error">
-            Ocurrió un error al enviar tu currículum. Intenta nuevamente.
+            {{ $t('pages.cv.form.error') }}
           </p>
         </div>
       </form>

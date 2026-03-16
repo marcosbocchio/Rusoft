@@ -3,23 +3,23 @@
     <div class="contact-background"></div>
     <div class="contact-wrapper">
       <div class="contact-header animate-header">
-        <h1>Contacto</h1>
-        <p>Escríbenos y conversemos sobre tu proyecto.</p>
+        <h1>{{ $t('pages.contacto.title') }}</h1>
+        <p>{{ $t('pages.contacto.subtitle') }}</p>
       </div>
       <form @submit.prevent="onSubmit" class="contact-form animate-form">
         <div class="card">
-          <label>Nombre</label>
+          <label>{{ $t('pages.contacto.form.name') }}</label>
           <input v-model="name" type="text" required class="input-control" />
-          <label>Email</label>
+          <label>{{ $t('pages.contacto.form.email') }}</label>
           <input v-model="email" type="email" required class="input-control" />
-          <label>Teléfono (opcional)</label>
+          <label>{{ $t('pages.contacto.form.phone') }}</label>
           <input
             v-model="phone"
             type="tel"
-            placeholder="Ej: +54 9 11 1234-5678"
+            :placeholder="$t('pages.contacto.form.phone_placeholder')"
             class="input-control"
           />
-          <label>Mensaje</label>
+          <label>{{ $t('pages.contacto.form.message') }}</label>
           <textarea
             v-model="message"
             required
@@ -27,13 +27,13 @@
             class="input-control"
           ></textarea>
           <button class="button-primary" :disabled="loading">
-            {{ loading ? "Enviando..." : "Enviar" }}
+            {{ loading ? $t('pages.contacto.form.sending') : $t('pages.contacto.form.submit') }}
           </button>
           <p v-if="success" class="msg-success">
-            ¡Gracias! Te contactaremos pronto.
+            {{ $t('pages.contacto.form.success') }}
           </p>
           <p v-if="error" class="msg-error">
-            Ocurrió un error. Intenta nuevamente.
+            {{ $t('pages.contacto.form.error') }}
           </p>
         </div>
       </form>
